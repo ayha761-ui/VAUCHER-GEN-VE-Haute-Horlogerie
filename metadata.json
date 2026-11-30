@@ -1,0 +1,8 @@
+{
+  "name": "VAUCHER & GENÈVE — Haute Horlogerie",
+  "description": "Boutique internacional d'alta rellotgeria suïssa amb catàleg exclusiu, pagament multidivisa integrat, logística blindada global i suport tècnic horològic 24/7 en temps real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
