@@ -29,6 +29,8 @@ export interface TranslationBundle {
     warranty: string;
     warrantyMobile: string;
     tracking: string;
+    contact: string;
+    contactTitle: string;
     languageTitle: string;
     languageHeader: string;
     currencyTitle: string;
@@ -375,6 +377,36 @@ export interface TranslationBundle {
       };
     };
   };
+  trackingPage: {
+    backToBoutique: string;
+    insuredBadge: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    inputLabel: string;
+    inputPlaceholder: string;
+    searchBtn: string;
+    searchingBtn: string;
+    sampleCodesLabel: string;
+    emptyInputError: string;
+    notFoundError: string;
+    networkError: string;
+    errorHint: string;
+    shipmentRefLabel: string;
+    progressLabel: string;
+    completedSuffix: string;
+    originLabel: string;
+    destinationLabel: string;
+    locationLabel: string;
+    etaLabel: string;
+    emptyStateTitle: string;
+    emptyStateDesc: string;
+    statuses: {
+      delivered: { label: string; desc: string };
+      inTransit: { label: string; desc: string };
+      inWarehouse: { label: string; desc: string };
+    };
+  };
 }
 
 export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
@@ -391,8 +423,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       warranty: 'Garantia',
       warrantyMobile: 'Garantia 5 Anys',
       tracking: 'Seguiment',
+      contact: 'Contacte',
+      contactTitle: 'Anar a la secció de contacte',
       languageTitle: 'Canviar idioma de la boutique',
-      languageHeader: 'Idioma · Language',
+      languageHeader: 'Idioma',
       currencyTitle: 'Canviar divisa de pagament',
       currencyHeader: 'Divises de Pagament',
       currencyFooter: 'Conversió oficial · Tipus fixat 72h',
@@ -427,10 +461,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       studio3DCta: 'Estudi 3D 360°',
       conciergeCta: 'Concierge 24h',
       featuredPrefix: 'Peça Destacada',
-      ddpIncluded: 'Preu DDP Inclòs',
+      ddpIncluded: 'Aranzels DDP Inclosos',
       badgeSmart: 'Luxe Intel·ligent',
       badgeWomen: 'Alta Joieria Dona',
-      badgeDefault: 'Haute Horlogerie',
+      badgeDefault: 'Alta Rellotgeria',
       specSheetBtn: 'Fitxa',
       view3DBtn: 'Veure en 3D',
       selectorLabels: ['Tourbillon Astralis', 'Dona & Diamants', 'Luxe Intel·ligent'],
@@ -466,7 +500,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       added: 'Afegit',
     },
     womenSection: {
-      eyebrow: 'Haute Horlogerie pour Dame · Alta Joieria',
+      eyebrow: 'Alta Rellotgeria Femenina · Alta Joieria',
       title: 'Col·lecció Femenina & Alta Joieria',
       subtitle:
         'Calibres mecànics miniaturitzats amb fases lunars poètiques, esferes de nacre natural i diamants i safirs engastats artesanalment a Ginebra.',
@@ -485,7 +519,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       added: 'Afegit!',
     },
     smartSection: {
-      eyebrow: 'Connected Haute Horlogerie · EAL6+',
+      eyebrow: 'Alta Rellotgeria Connectada · EAL6+',
       title: 'Rellotges de Luxe & Intel·ligents',
       subtitle:
         'Enginyeria suïssa híbrida en titani grau 5 i or rosa massís de 18 quirats amb xip criptogràfic per a custòdia patrimonial i telemetria clínica.',
@@ -516,7 +550,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       title: 'Manufactura Central a Ginebra',
       paragraphBefore: 'Cada calibre de ',
       paragraphMiddle:
-        ' passa més de 400 hores als bancs d’anglès, gravat a mà i regulació isotèrmica en cinc posicions. Els nostres mestres rellotgers assemblen manualment cada espiral Breguet i certificat ',
+        ' passa més de 400 hores als bancs de bisellat a mà, gravat artesanal i regulació isòcrona en cinc posicions. Els nostres mestres rellotgers assemblen manualment cada espiral Breguet i certifiquen cada calibre amb el ',
       paragraphAfter: 'Poinçon de Genève',
       exploreSealBtn: 'Explorar Segell Oficial',
       consultMasterBtn: 'Consultar Mestre Rellotger',
@@ -578,15 +612,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       title: 'Suport tècnic horològic 24/7',
     },
     logo: {
-      subtitle: 'Manufacture · 1875',
+      subtitle: 'Manufactura · 1875',
       titleTooltip: 'Veure el calibre animat i el segell complet de Vaucher & Genève',
     },
     logoModal: {
       closeLabel: 'Tancar',
       genevaPrefix: 'Ginebra',
       activeTourbillon: 'Tourbillon 60s Actiu',
-      heritageLine: 'Maison Fondée en 1875 · Rue du Rhône, Ginebra',
-      quote: '«Haute Horlogerie Artisanale, Poinçon de Genève & Chronométrie de Précision»',
+      heritageLine: 'Fundada el 1875 · Rue du Rhône, Ginebra',
+      quote: '«Alta Rellotgeria Artesanal, Segell de Ginebra i Cronometria de Precisió»',
       pillars: [
         {
           title: 'Segell de Ginebra',
@@ -808,6 +842,48 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         },
       },
     },
+    trackingPage: {
+      backToBoutique: 'Tornar a la botiga',
+      insuredBadge: 'Logística Assegurada · Connexió en temps real',
+      eyebrow: 'Centre de Seguiment d’Enviaments',
+      title: 'Localitza el teu enviament',
+      subtitle:
+        'Consulta a l’instant l’estat logístic, la ruta assignada i la data prevista de lliurament del teu paquet mitjançant el codi de seguiment oficial.',
+      inputLabel: 'Codi de seguiment',
+      inputPlaceholder: 'Introdueix el codi (ex. TRK-001)',
+      searchBtn: 'Cercar',
+      searchingBtn: 'Cercant...',
+      sampleCodesLabel: 'Codis de prova disponibles:',
+      emptyInputError: 'Introdueix un codi de seguiment vàlid per iniciar la cerca.',
+      notFoundError: 'Codi no trobat',
+      networkError: 'No s’ha pogut connectar amb el servei de seguiment. Torna-ho a provar en uns instants.',
+      errorHint:
+        'Verifica que el codi de seguiment sigui correcte (per exemple, TRK-001, TRK-002 o TRK-003) i torna a fer la cerca.',
+      shipmentRefLabel: 'Referència d’enviament',
+      progressLabel: 'Progrés de l’enviament',
+      completedSuffix: 'completat',
+      originLabel: 'Origen',
+      destinationLabel: 'Destí',
+      locationLabel: 'Ubicació actual',
+      etaLabel: 'Data prevista (ETA)',
+      emptyStateTitle: 'Pendent de consulta',
+      emptyStateDesc:
+        'Escriu el teu número d’expedició al cercador superior o selecciona un dels codis de prova per veure’n el recorregut i la barra de progrés.',
+      statuses: {
+        delivered: {
+          label: 'Lliurat',
+          desc: 'Lliurament confirmat a la destinació final.',
+        },
+        inTransit: {
+          label: 'En trànsit',
+          desc: 'Enviament en ruta cap al centre de destinació.',
+        },
+        inWarehouse: {
+          label: 'En magatzem',
+          desc: 'Recepcionat i registrat al centre logístic d’origen.',
+        },
+      },
+    },
   },
 
   es: {
@@ -823,13 +899,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       warranty: 'Garantía',
       warrantyMobile: 'Garantía 5 Años',
       tracking: 'Seguimiento',
+      contact: 'Contacto',
+      contactTitle: 'Ir a la sección de contacto',
       languageTitle: 'Cambiar idioma de la boutique',
-      languageHeader: 'Idioma · Language',
+      languageHeader: 'Idioma',
       currencyTitle: 'Cambiar divisa de pago',
       currencyHeader: 'Divisas de Pago',
       currencyFooter: 'Conversión oficial · Tipo fijado 72h',
-      valise: 'Maletín',
-      valiseTitle: 'Ver Maletín de Pedidos',
+      valise: 'Bolsa',
+      valiseTitle: 'Ver Bolsa de Compra',
       menuLabel: 'Menú principal',
       studio3D: 'Estudio 3D',
       concierge: 'Concierge',
@@ -859,7 +937,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       studio3DCta: 'Estudio 3D 360°',
       conciergeCta: 'Concierge 24h',
       featuredPrefix: 'Pieza Destacada',
-      ddpIncluded: 'Precio DDP Incluido',
+      ddpIncluded: 'Aranceles DDP Incluidos',
       badgeSmart: 'Lujo Inteligente',
       badgeWomen: 'Alta Joyería Mujer',
       badgeDefault: 'Alta Relojería',
@@ -894,11 +972,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         'Detalle macro a 45° de los acabados',
       ],
       ddpLabel: 'Precio DDP',
-      addToBag: 'Al Maletín',
+      addToBag: 'Añadir a la Bolsa',
       added: 'Añadido',
     },
     womenSection: {
-      eyebrow: 'Haute Horlogerie pour Dame · Alta Joyería',
+      eyebrow: 'Alta Relojería Femenina · Alta Joyería',
       title: 'Colección Femenina & Alta Joyería',
       subtitle:
         'Calibres mecánicos miniaturizados con fases lunares poéticas, esferas de nácar natural y diamantes y zafiros engastados artesanalmente en Ginebra.',
@@ -913,11 +991,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       complicationLabel: 'Complicación',
       ddpFullLabel: 'Precio DDP (Aranceles y Seguro Incluidos)',
       detailsBtn: 'Detalles',
-      addToBag: 'Al Maletín',
+      addToBag: 'Añadir a la Bolsa',
       added: '¡Añadido!',
     },
     smartSection: {
-      eyebrow: 'Connected Haute Horlogerie · EAL6+',
+      eyebrow: 'Alta Relojería Conectada · EAL6+',
       title: 'Relojes de Lujo e Inteligentes',
       subtitle:
         'Ingeniería suiza híbrida en titanio grado 5 y oro rosa macizo de 18 quilates con chip criptográfico para custodia patrimonial y telemetría clínica.',
@@ -940,7 +1018,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       connectivityLabel: 'Conectividad',
       ddpFullLabel: 'Precio DDP (Aranceles y Seguro Incluidos)',
       detailsBtn: 'Detalles',
-      addToBag: 'Al Maletín',
+      addToBag: 'Añadir a la Bolsa',
       added: '¡Añadido!',
     },
     manufacture: {
@@ -948,7 +1026,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       title: 'Manufactura Central en Ginebra',
       paragraphBefore: 'Cada calibre de ',
       paragraphMiddle:
-        ' pasa más de 400 horas en los bancos de biselado, grabado a mano y regulación isotérmica en cinco posiciones. Nuestros maestros relojeros ensamblan manualmente cada espiral Breguet y certificado ',
+        ' pasa más de 400 horas en los bancos de biselado, grabado a mano y regulación isócrona en cinco posiciones. Nuestros maestros relojeros ensamblan manualmente cada espiral Breguet y certifican cada pieza con el ',
       paragraphAfter: 'Poinçon de Genève',
       exploreSealBtn: 'Explorar Sello Oficial',
       consultMasterBtn: 'Consultar Maestro Relojero',
@@ -1010,15 +1088,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       title: 'Soporte técnico relojero 24/7',
     },
     logo: {
-      subtitle: 'Manufacture · 1875',
+      subtitle: 'Manufactura · 1875',
       titleTooltip: 'Ver el calibre animado y el sello completo de Vaucher & Genève',
     },
     logoModal: {
       closeLabel: 'Cerrar',
       genevaPrefix: 'Ginebra',
       activeTourbillon: 'Tourbillon 60s Activo',
-      heritageLine: 'Maison Fondée en 1875 · Rue du Rhône, Ginebra',
-      quote: '«Haute Horlogerie Artisanale, Poinçon de Genève & Chronométrie de Précision»',
+      heritageLine: 'Fundada en 1875 · Rue du Rhône, Ginebra',
+      quote: '«Alta Relojería Artesanal, Sello de Ginebra y Cronometría de Precisión»',
       pillars: [
         {
           title: 'Sello de Ginebra',
@@ -1059,8 +1137,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       explore3DBtn: 'Explorar Modelo 3D Interactivo',
       askConciergeBtn: 'Consultar Maestro Relojero 24/7',
       ddpFull: 'Precio Final DDP (Aduanas y Seguro Incluidos)',
-      addToValiseBtn: 'Añadir al Maletín Blindado',
-      addedBtn: '¡Añadido al Maletín!',
+      addToValiseBtn: 'Añadir a la Bolsa',
+      addedBtn: '¡Añadido a la Bolsa!',
     },
     viewer3D: {
       atelierPrefix: 'Atelier 3D Alta Relojería',
@@ -1075,20 +1153,20 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       hideControls: 'Ocultar Controles',
       explodedLabel: 'Despiece',
       rotateTitle: 'Rotación automática 360°',
-      addToBag: 'Al Maletín',
+      addToBag: 'Añadir a la Bolsa',
       added: '¡Añadido!',
       hint: 'Arrastre para girar · Rueda para ampliar',
     },
     cart: {
-      title: 'Maletín de Pedidos',
+      title: 'Bolsa de Compra',
       singularPiece: 'pieza seleccionada',
       pluralPieces: 'piezas seleccionadas',
-      closeLabel: 'Cerrar maletín',
-      emptyTitle: 'Su maletín está vacío',
+      closeLabel: 'Cerrar bolsa',
+      emptyTitle: 'Su bolsa está vacía',
       emptyDesc:
         'Seleccione cualquier guardatiempos de alta relojería para iniciar su reserva internacional asegurada.',
       emptyBtn: 'Descubrir Relojes de Alta Complicación',
-      removeTitle: 'Eliminar del maletín',
+      removeTitle: 'Eliminar de la bolsa',
       engravingPrefix: 'Grabado:',
       decreaseQty: 'Disminuir cantidad',
       increaseQty: 'Aumentar cantidad',
@@ -1136,7 +1214,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
       validationError:
         'Por favor, complete todos los datos obligatorios de custodia y entrega.',
-      summaryHeading: 'Resumen del Maletín',
+      summaryHeading: 'Resumen del Pedido',
       qtyLabel: 'Cantidad:',
       engravingLabel: 'Grabado:',
       transportLabel: 'Transporte Blindado Ferrari Group',
@@ -1240,6 +1318,48 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         },
       },
     },
+    trackingPage: {
+      backToBoutique: 'Volver a la boutique',
+      insuredBadge: 'Logística Asegurada · Conexión en tiempo real',
+      eyebrow: 'Centro de Seguimiento de Envíos',
+      title: 'Localiza tu envío',
+      subtitle:
+        'Consulta al instante el estado logístico, la ruta asignada y la fecha prevista de entrega de tu paquete mediante el código de seguimiento oficial.',
+      inputLabel: 'Código de seguimiento',
+      inputPlaceholder: 'Introduce el código (ej. TRK-001)',
+      searchBtn: 'Buscar',
+      searchingBtn: 'Buscando...',
+      sampleCodesLabel: 'Códigos de prueba disponibles:',
+      emptyInputError: 'Introduce un código de seguimiento válido para iniciar la búsqueda.',
+      notFoundError: 'Código no encontrado',
+      networkError: 'No se pudo conectar con el servicio de seguimiento. Inténtalo de nuevo en unos instantes.',
+      errorHint:
+        'Verifica que el código de seguimiento sea correcto (por ejemplo, TRK-001, TRK-002 o TRK-003) e inténtalo de nuevo.',
+      shipmentRefLabel: 'Referencia de envío',
+      progressLabel: 'Progreso del envío',
+      completedSuffix: 'completado',
+      originLabel: 'Origen',
+      destinationLabel: 'Destino',
+      locationLabel: 'Ubicación actual',
+      etaLabel: 'Fecha prevista (ETA)',
+      emptyStateTitle: 'Pendiente de consulta',
+      emptyStateDesc:
+        'Escribe tu número de expedición en el buscador superior o selecciona uno de los códigos de prueba para ver su recorrido y la barra de progreso.',
+      statuses: {
+        delivered: {
+          label: 'Entregado',
+          desc: 'Entrega confirmada en el destino final.',
+        },
+        inTransit: {
+          label: 'En tránsito',
+          desc: 'Envío en ruta hacia el centro de destino.',
+        },
+        inWarehouse: {
+          label: 'En almacén',
+          desc: 'Recepcionado y registrado en el centro logístico de origen.',
+        },
+      },
+    },
   },
 
   en: {
@@ -1255,13 +1375,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       warranty: 'Warranty',
       warrantyMobile: '5-Year Warranty',
       tracking: 'Tracking',
+      contact: 'Contact',
+      contactTitle: 'Go to contact section',
       languageTitle: 'Switch boutique language',
-      languageHeader: 'Language · Idioma',
+      languageHeader: 'Language',
       currencyTitle: 'Switch payment currency',
       currencyHeader: 'Payment Currencies',
       currencyFooter: 'Official rate · Locked for 72h',
-      valise: 'Valise',
-      valiseTitle: 'Open Armored Order Valise',
+      valise: 'Bag',
+      valiseTitle: 'View Shopping Bag',
       menuLabel: 'Main menu',
       studio3D: '3D Studio',
       concierge: 'Concierge',
@@ -1286,7 +1408,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         'Rare mechanical haute horlogerie, ladies high jewelry timepieces, and connected watches in solid gold and titanium. International acquisition in ',
       subtitleStrong1: '8 currencies',
       subtitleMiddle: ', DDP armored courier delivery, and ',
-      subtitleStrong2: '24/7',
+      subtitleStrong2: '24/7 master watchmaker support',
       exploreCta: 'Explore Collection',
       studio3DCta: '3D Studio 360°',
       conciergeCta: '24/7 Concierge',
@@ -1326,11 +1448,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         '45° macro detail of finishing',
       ],
       ddpLabel: 'DDP Price',
-      addToBag: 'Add to Valise',
+      addToBag: 'Add to Bag',
       added: 'Added',
     },
     womenSection: {
-      eyebrow: 'Haute Horlogerie pour Dame · High Jewelry',
+      eyebrow: 'Ladies Haute Horlogerie · High Jewelry',
       title: 'Ladies Collection & High Jewelry',
       subtitle:
         'Miniaturized mechanical calibers paired with poetic moonphases, natural mother-of-pearl dials, and hand-set diamonds and sapphires in Geneva.',
@@ -1345,7 +1467,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       complicationLabel: 'Complication',
       ddpFullLabel: 'DDP Price (All Duties & Insurance Included)',
       detailsBtn: 'Details',
-      addToBag: 'Add to Valise',
+      addToBag: 'Add to Bag',
       added: 'Added!',
     },
     smartSection: {
@@ -1372,7 +1494,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       connectivityLabel: 'Connectivity',
       ddpFullLabel: 'DDP Price (All Duties & Insurance Included)',
       detailsBtn: 'Details',
-      addToBag: 'Add to Valise',
+      addToBag: 'Add to Bag',
       added: 'Added!',
     },
     manufacture: {
@@ -1381,7 +1503,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       paragraphBefore: 'Every movement by ',
       paragraphMiddle:
         ' undergoes over 400 hours of hand-beveling, engraving, and five-position isochronous regulation. Our master watchmakers hand-assemble every Breguet overcoil and certify each caliber with the ',
-      paragraphAfter: 'Poinçon de Genève',
+      paragraphAfter: 'Geneva Seal (Poinçon de Genève)',
       exploreSealBtn: 'Explore Geneva Seal',
       consultMasterBtn: 'Consult Master Watchmaker',
       cards: [
@@ -1423,7 +1545,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       contactEmail: 'vaucher.horlogerie.vb@gmail.com',
       contactPhone: '+34 612 84 93 20',
       copyright: 'VAUCHER & GENÈVE SA · All rights reserved',
-      rightTag: 'Poinçon de Genève · Global DDP Delivery',
+      rightTag: 'Geneva Seal · Global DDP Delivery',
       updatedLabel: 'Updated',
       contactForm: {
         heading: 'Direct Atelier Inquiry',
@@ -1449,8 +1571,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       closeLabel: 'Close',
       genevaPrefix: 'Geneva',
       activeTourbillon: '60s Tourbillon Active',
-      heritageLine: 'Maison Fondée en 1875 · Rue du Rhône, Geneva',
-      quote: '«Haute Horlogerie Artisanale, Poinçon de Genève & Chronométrie de Précision»',
+      heritageLine: 'Founded in 1875 · Rue du Rhône, Geneva',
+      quote: '“Artisanal Haute Horlogerie, Geneva Seal & Precision Chronometry”',
       pillars: [
         {
           title: 'Geneva Seal',
@@ -1491,11 +1613,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       explore3DBtn: 'Explore Interactive 3D Model',
       askConciergeBtn: 'Consult Master Watchmaker 24/7',
       ddpFull: 'Final DDP Price (Customs & Insurance Included)',
-      addToValiseBtn: 'Add to Armored Valise',
-      addedBtn: 'Added to Valise!',
+      addToValiseBtn: 'Add to Shopping Bag',
+      addedBtn: 'Added to Bag!',
     },
     viewer3D: {
-      atelierPrefix: '3D Haute Horlogerie Atelier',
+      atelierPrefix: '3D Haute Horlogerie Studio',
       closeTitle: 'Close 3D viewer',
       presets: {
         angle: '3D 45°',
@@ -1505,22 +1627,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
       showControls: 'Show Realistic 3D Controls',
       hideControls: 'Hide Controls',
-      explodedLabel: 'Exploded',
+      explodedLabel: 'Exploded View',
       rotateTitle: '360° auto-rotation',
-      addToBag: 'Add to Valise',
+      addToBag: 'Add to Bag',
       added: 'Added!',
       hint: 'Drag to orbit · Scroll to zoom',
     },
     cart: {
-      title: 'Order Valise',
+      title: 'Shopping Bag',
       singularPiece: 'timepiece selected',
       pluralPieces: 'timepieces selected',
-      closeLabel: 'Close valise',
-      emptyTitle: 'Your valise is empty',
+      closeLabel: 'Close shopping bag',
+      emptyTitle: 'Your shopping bag is empty',
       emptyDesc:
         'Select any haute horlogerie timepiece to begin your fully insured international acquisition.',
       emptyBtn: 'Discover Grand Complication Watches',
-      removeTitle: 'Remove from valise',
+      removeTitle: 'Remove from shopping bag',
       engravingPrefix: 'Engraving:',
       decreaseQty: 'Decrease quantity',
       increaseQty: 'Increase quantity',
@@ -1537,7 +1659,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       confirmedDesc:
         'Your order has been assigned to our Geneva high-security vault. All DDP customs duties and 100% insurance coverage are now active.',
       orderRefLabel: 'Order Reference',
-      valiseTrackingLabel: 'Ferrari Group Armored Valise',
+      valiseTrackingLabel: 'Ferrari Group Armored Case',
       certificateLabel: 'Certificate of Origin & NFC',
       destinationPrefix: 'Destination:',
       settledIn: 'Settled in',
@@ -1567,7 +1689,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         addressPlaceholder: 'Rue du Rhône, 42',
       },
       validationError: 'Please complete all required armored custody and delivery fields.',
-      summaryHeading: 'Valise Summary',
+      summaryHeading: 'Order Summary',
       qtyLabel: 'Qty:',
       engravingLabel: 'Engraving:',
       transportLabel: 'Ferrari Group Armored Transport',
@@ -1629,7 +1751,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         master: {
           title: 'Master Watchmaker · Calibers',
           shortLabel: 'Calibers',
-          specialistName: 'Maître Horloger Pierre Laurent',
+          specialistName: 'Master Watchmaker Pierre Laurent',
           roleTitle: 'Director of Grand Complications',
           deskLocation: 'Central Manufacture · Geneva',
           prompts: [
@@ -1670,6 +1792,48 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         },
       },
     },
+    trackingPage: {
+      backToBoutique: 'Return to boutique',
+      insuredBadge: 'Insured Logistics · Real-Time Tracking',
+      eyebrow: 'Shipment Tracking Center',
+      title: 'Track your shipment',
+      subtitle:
+        'Instantly check the logistics status, assigned route, and estimated delivery date of your package using your official tracking code.',
+      inputLabel: 'Tracking code',
+      inputPlaceholder: 'Enter tracking code (e.g. TRK-001)',
+      searchBtn: 'Search',
+      searchingBtn: 'Searching...',
+      sampleCodesLabel: 'Available sample codes:',
+      emptyInputError: 'Please enter a valid tracking code to start searching.',
+      notFoundError: 'Tracking code not found',
+      networkError: 'Unable to reach the tracking service. Please try again in a moment.',
+      errorHint:
+        'Please verify that the tracking code is correct (for example, TRK-001, TRK-002, or TRK-003) and search again.',
+      shipmentRefLabel: 'Shipment reference',
+      progressLabel: 'Shipment progress',
+      completedSuffix: 'completed',
+      originLabel: 'Origin',
+      destinationLabel: 'Destination',
+      locationLabel: 'Current location',
+      etaLabel: 'Estimated arrival (ETA)',
+      emptyStateTitle: 'Ready to track',
+      emptyStateDesc:
+        'Enter your tracking number above or select one of the sample codes to inspect its route and live progress bar.',
+      statuses: {
+        delivered: {
+          label: 'Delivered',
+          desc: 'Delivery confirmed at final destination.',
+        },
+        inTransit: {
+          label: 'In transit',
+          desc: 'Shipment is en route to the destination hub.',
+        },
+        inWarehouse: {
+          label: 'In warehouse',
+          desc: 'Received and logged at the origin logistics center.',
+        },
+      },
+    },
   },
 
   fr: {
@@ -1685,13 +1849,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       warranty: 'Garantie',
       warrantyMobile: 'Garantie 5 Ans',
       tracking: 'Suivi',
+      contact: 'Contact',
+      contactTitle: 'Aller à la section contact',
       languageTitle: 'Changer la langue de la boutique',
-      languageHeader: 'Langue · Language',
+      languageHeader: 'Langue',
       currencyTitle: 'Changer la devise de paiement',
       currencyHeader: 'Devises de Paiement',
       currencyFooter: 'Taux officiel · Bloqué 72h',
-      valise: 'Valise',
-      valiseTitle: 'Voir la Valise de Commande',
+      valise: 'Panier',
+      valiseTitle: 'Voir votre Panier',
       menuLabel: 'Menu principal',
       studio3D: 'Studio 3D',
       concierge: 'Concierge',
@@ -1719,13 +1885,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       subtitleStrong2: '24/7',
       exploreCta: 'Explorer la Collection',
       studio3DCta: 'Studio 3D 360°',
-      conciergeCta: 'Concierge 24h',
+      conciergeCta: 'Concierge 24/7',
       featuredPrefix: 'Pièce d’Exception',
-      ddpIncluded: 'Prix DDP Inclus',
+      ddpIncluded: 'Droits DDP Inclus',
       badgeSmart: 'Luxe Connecté',
       badgeWomen: 'Haute Joaillerie Dame',
       badgeDefault: 'Haute Horlogerie',
-      specSheetBtn: 'Fiche',
+      specSheetBtn: 'Détails',
       view3DBtn: 'Voir en 3D',
       selectorLabels: ['Tourbillon Astralis', 'Dame & Diamants', 'Luxe Connecté'],
       kpis: [
@@ -1756,8 +1922,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
         'Détail macro à 45° des finitions',
       ],
       ddpLabel: 'Prix DDP',
-      addToBag: 'À la Valise',
-      added: 'Ajoutée',
+      addToBag: 'Ajouter au Panier',
+      added: 'Ajouté',
     },
     womenSection: {
       eyebrow: 'Haute Horlogerie pour Dame · Haute Joaillerie',
@@ -1775,11 +1941,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       complicationLabel: 'Complication',
       ddpFullLabel: 'Prix DDP (Droits de Douane et Assurance Inclus)',
       detailsBtn: 'Détails',
-      addToBag: 'À la Valise',
-      added: 'Ajoutée !',
+      addToBag: 'Ajouter au Panier',
+      added: 'Ajouté !',
     },
     smartSection: {
-      eyebrow: 'Connected Haute Horlogerie · EAL6+',
+      eyebrow: 'Haute Horlogerie Connectée · EAL6+',
       title: 'Montres de Luxe Connectées',
       subtitle:
         'Ingénierie suisse hybride en titane grade 5 et or rose massif 18 carats avec puce cryptographique dédiée et télémétrie clinique.',
@@ -1802,15 +1968,15 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       connectivityLabel: 'Connectivité',
       ddpFullLabel: 'Prix DDP (Droits de Douane et Assurance Inclus)',
       detailsBtn: 'Détails',
-      addToBag: 'À la Valise',
-      added: 'Ajoutée !',
+      addToBag: 'Ajouter au Panier',
+      added: 'Ajouté !',
     },
     manufacture: {
       eyebrow: 'Tradition & Savoir-Faire · Depuis 1875',
       title: 'Manufacture Centrale à Genève',
       paragraphBefore: 'Chaque calibre signé ',
       paragraphMiddle:
-        ' bénéficie de plus de 400 heures d’anglage, de gravure main et de réglage isotherme sur cinq positions. Nos maîtres horlogers assemblent à la main chaque spiral Breguet sous le sceau du ',
+        ' bénéficie de plus de 400 heures d’anglage, de gravure main et de réglage isochrone sur cinq positions. Nos maîtres horlogers assemblent à la main chaque spiral Breguet sous le sceau du ',
       paragraphAfter: 'Poinçon de Genève',
       exploreSealBtn: 'Découvrir le Poinçon',
       consultMasterBtn: 'Consulter un Maître Horloger',
@@ -1846,7 +2012,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
       conciergeHeading: 'Concierge Global 24/7',
       address: 'Rue du Rhône 42, 1204 Genève · Suisse',
-      chatBtn: 'Salon Maître Horloger',
+      chatBtn: 'Contacter un Horloger',
       sealBtn: 'Poinçon Officiel',
       contactHeading: 'Contact & Crédits du Projet',
       authorCredit: 'Conçu et développé par un étudiant de l’Institut Vidal i Barraquer',
@@ -1921,8 +2087,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       explore3DBtn: 'Explorer le Modèle 3D Interactif',
       askConciergeBtn: 'Consulter le Maître Horloger 24/7',
       ddpFull: 'Prix Final DDP (Douanes et Assurance Incluses)',
-      addToValiseBtn: 'Placer dans la Valise Blindée',
-      addedBtn: 'Placée dans la Valise !',
+      addToValiseBtn: 'Ajouter au Panier',
+      addedBtn: 'Ajouté au Panier !',
     },
     viewer3D: {
       atelierPrefix: 'Atelier 3D Haute Horlogerie',
@@ -1935,22 +2101,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
       showControls: 'Afficher les Contrôles 3D Réalistes',
       hideControls: 'Masquer les Contrôles',
-      explodedLabel: 'Éclaté',
+      explodedLabel: 'Vue Éclatée',
       rotateTitle: 'Rotation automatique 360°',
-      addToBag: 'À la Valise',
-      added: 'Ajoutée !',
+      addToBag: 'Ajouter au Panier',
+      added: 'Ajouté !',
       hint: 'Glisser pour pivoter · Molette pour zoomer',
     },
     cart: {
-      title: 'Valise de Commande',
+      title: 'Votre Panier',
       singularPiece: 'pièce sélectionnée',
       pluralPieces: 'pièces sélectionnées',
-      closeLabel: 'Fermer la valise',
-      emptyTitle: 'Votre valise est vide',
+      closeLabel: 'Fermer le panier',
+      emptyTitle: 'Votre panier est vide',
       emptyDesc:
-        'Sélectionnez un garde-temps de haute horlogerie pour initier votre réservation internationale assurée.',
+        'Sélectionnez un garde-temps de haute horlogerie pour effectuer votre acquisition internationale assurée.',
       emptyBtn: 'Découvrir les Grandes Complications',
-      removeTitle: 'Retirer de la valise',
+      removeTitle: 'Retirer du panier',
       engravingPrefix: 'Gravure :',
       decreaseQty: 'Diminuer la quantité',
       increaseQty: 'Augmenter la quantité',
@@ -1967,7 +2133,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       confirmedDesc:
         'Votre commande a été confiée à notre chambre forte de Genève. Tous les droits DDP et la couverture d’assurance à 100% sont activés.',
       orderRefLabel: 'Référence Commande',
-      valiseTrackingLabel: 'Valise Blindée Ferrari Group',
+      valiseTrackingLabel: 'Mallette Blindée Ferrari Group',
       certificateLabel: 'Certificat d’Origine & NFC',
       destinationPrefix: 'Destination :',
       settledIn: 'Réglé en',
@@ -1998,13 +2164,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       },
       validationError:
         'Veuillez renseigner tous les champs obligatoires de garde et de livraison.',
-      summaryHeading: 'Récapitulatif de la Valise',
+      summaryHeading: 'Récapitulatif de la Commande',
       qtyLabel: 'Quantité :',
       engravingLabel: 'Gravure :',
       transportLabel: 'Transport Blindé Ferrari Group',
       included: 'Inclus',
       dutiesLabel: 'Douanes & Taxes DDP',
-      covered100: 'Couverts à 100%',
+      covered100: 'Pris en charge à 100%',
       totalAmount: 'Montant Total',
       submitBtn: 'Confirmer et Régler la Commande',
       submittingBtn: 'Vérification Sécurisée...',
@@ -2018,7 +2184,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       attachedPieceHeading: 'Garde-Temps Associé',
       noPieceSelected: 'Aucune pièce sélectionnée (Demande Générale)',
       atelierServicesHeading: 'Services Directs d’Atelier',
-      requestAppointmentBtn: 'Solliciter un Rendez-vous Privé',
+      requestAppointmentBtn: 'Prendre un Rendez-vous Privé',
       verifyNfcBtn: 'Vérifier Passeport NFC & COSC',
       verifyNfcPromptWithWatch:
         'Comment vérifier le Certificat COSC et le Passeport NFC cryptographique pour la pièce {watchName} ({reference}) ?',
@@ -2052,7 +2218,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       inputPlaceholderPrefix: 'Rédigez votre question pour',
       sendBtn: 'Envoyer',
       encryptedFooter: 'Canal Confidentiel Chiffré · Vaucher & Genève',
-      continuousService: 'Service Continu 24h / 365j',
+      continuousService: 'Service continu 24h/24 · 7j/7',
       fallbackReply:
         'Merci pour votre message. Notre atelier de Genève vous répond dans un instant.',
       reconnectError:
@@ -2099,6 +2265,48 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
           ],
           welcomeNote:
             'Notre table de trésorerie à Genève garantit le taux de change dans 8 devises pendant 72 heures sans frais cachés, par virement SWIFT suisse, actifs numériques ou carte privée.',
+        },
+      },
+    },
+    trackingPage: {
+      backToBoutique: 'Retour à la boutique',
+      insuredBadge: 'Logistique Assurée · Suivi en temps réel',
+      eyebrow: 'Centre de Suivi des Expéditions',
+      title: 'Localisez votre colis',
+      subtitle:
+        'Consultez instantanément le statut logistique, l’itinéraire assigné et la date d’arrivée estimée de votre expédition grâce à votre code de suivi officiel.',
+      inputLabel: 'Code de suivi',
+      inputPlaceholder: 'Entrez le code (ex. TRK-001)',
+      searchBtn: 'Rechercher',
+      searchingBtn: 'Recherche...',
+      sampleCodesLabel: 'Codes de démonstration disponibles :',
+      emptyInputError: 'Veuillez saisir un code de suivi valide pour lancer la recherche.',
+      notFoundError: 'Code introuvable',
+      networkError: 'Impossible de joindre le service de suivi. Veuillez réessayer dans un instant.',
+      errorHint:
+        'Vérifiez que le code de suivi est exact (par exemple, TRK-001, TRK-002 ou TRK-003) puis relancez la recherche.',
+      shipmentRefLabel: 'Référence d’expédition',
+      progressLabel: 'Progression de l’expédition',
+      completedSuffix: 'effectué',
+      originLabel: 'Origine',
+      destinationLabel: 'Destination',
+      locationLabel: 'Position actuelle',
+      etaLabel: 'Date prévue (ETA)',
+      emptyStateTitle: 'En attente de recherche',
+      emptyStateDesc:
+        'Saisissez votre numéro de suivi ci-dessus ou choisissez l’un des codes de test pour afficher son itinéraire et sa barre de progression.',
+      statuses: {
+        delivered: {
+          label: 'Livré',
+          desc: 'Livraison confirmée à destination finale.',
+        },
+        inTransit: {
+          label: 'En transit',
+          desc: 'Expédition en cours d’acheminement vers le centre de destination.',
+        },
+        inWarehouse: {
+          label: 'En entrepôt',
+          desc: 'Réceptionné et enregistré au centre logistique d’origine.',
         },
       },
     },

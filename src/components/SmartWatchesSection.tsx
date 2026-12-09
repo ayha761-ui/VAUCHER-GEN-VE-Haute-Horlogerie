@@ -32,7 +32,7 @@ export const SmartWatchesSection: React.FC = () => {
   };
 
   return (
-    <section id="connectats" className="py-14 sm:py-18 bg-[#08090c] border-b border-[#191d29]">
+    <section id="connectats" className="py-14 sm:py-18 bg-[#0b0a09] border-b border-[#241f19]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
@@ -41,12 +41,12 @@ export const SmartWatchesSection: React.FC = () => {
               <Cpu className="w-3.5 h-3.5" />
               <span>{t.smartSection.eyebrow}</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#fbf7ef] font-medium tracking-tight">
               {t.smartSection.title}
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#9aa4b6] max-w-md font-light leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#c7bdb0] max-w-md font-normal leading-relaxed">
             {t.smartSection.subtitle}
           </p>
         </div>
@@ -67,10 +67,10 @@ export const SmartWatchesSection: React.FC = () => {
             return (
               <article
                 key={watch.id}
-                className="bg-[#0b0d14] border border-[#212636] rounded-xl overflow-hidden hover:border-[#caa165]/50 transition-all duration-300 shadow-xl flex flex-col justify-between group"
+                className="bg-[#141210] border border-[#2a241e] rounded-xl overflow-hidden hover:border-[#caa165]/55 transition-all duration-300 shadow-xl flex flex-col justify-between group"
               >
                 {/* Image & Perspective Frame */}
-                <div className="relative aspect-[16/10] bg-[#07090e] overflow-hidden">
+                <div className="relative aspect-[16/10] bg-[#0a0908] overflow-hidden">
                   <WatchImage
                     src={currentImg}
                     alt={`${watch.name} - ${t.smartSection.perspectives[activeType]}`}
@@ -78,27 +78,27 @@ export const SmartWatchesSection: React.FC = () => {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d14] via-transparent to-transparent opacity-70 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-transparent to-transparent opacity-70 pointer-events-none" />
 
                   <div className="absolute top-3 left-3 flex items-center gap-2 z-10">
-                    <span className="text-[10px] tracking-widest uppercase font-mono font-bold text-[#caa165] bg-[#0b0d14]/90 px-2.5 py-0.5 rounded border border-[#272d3e]">
+                    <span className="text-[10px] tracking-widest uppercase font-mono font-bold text-[#caa165] bg-[#141210]/90 px-2.5 py-0.5 rounded border border-[#342c24]">
                       {watch.badge || t.smartSection.defaultBadge}
                     </span>
                   </div>
 
                   {/* Top Right Controls: Perspective Switch + 3D Launcher */}
                   <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
-                    <div className="flex items-center gap-1 bg-[#0b0d14]/90 p-0.5 rounded-md border border-[#272d3e]">
+                    <div className="flex items-center gap-1 bg-[#141210]/90 p-0.5 rounded-md border border-[#342c24]">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           togglePerspective(watch.id, 'frontal');
                         }}
-                        className={`px-2 py-0.5 rounded text-[10px] font-serif transition-colors cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-[10px] font-sans font-medium transition-colors cursor-pointer ${
                           activeType === 'frontal'
-                            ? 'bg-[#caa165] text-black font-semibold'
-                            : 'text-[#8e98aa] hover:text-white'
+                            ? 'bg-[#caa165] text-[#0b0a09] font-semibold'
+                            : 'text-[#b2a898] hover:text-[#fbf7ef]'
                         }`}
                         title={t.smartSection.perspectiveTitles.frontal}
                       >
@@ -111,10 +111,10 @@ export const SmartWatchesSection: React.FC = () => {
                             e.stopPropagation();
                             togglePerspective(watch.id, 'wrist');
                           }}
-                          className={`px-2 py-0.5 rounded text-[10px] font-serif transition-colors cursor-pointer ${
+                          className={`px-2 py-0.5 rounded text-[10px] font-sans font-medium transition-colors cursor-pointer ${
                             activeType === 'wrist'
-                              ? 'bg-[#caa165] text-black font-semibold'
-                              : 'text-[#8e98aa] hover:text-white'
+                              ? 'bg-[#caa165] text-[#0b0a09] font-semibold'
+                              : 'text-[#b2a898] hover:text-[#fbf7ef]'
                           }`}
                           title={t.smartSection.perspectiveTitles.wrist}
                         >
@@ -128,10 +128,10 @@ export const SmartWatchesSection: React.FC = () => {
                             e.stopPropagation();
                             togglePerspective(watch.id, 'macro');
                           }}
-                          className={`px-2 py-0.5 rounded text-[10px] font-serif transition-colors cursor-pointer ${
+                          className={`px-2 py-0.5 rounded text-[10px] font-sans font-medium transition-colors cursor-pointer ${
                             activeType === 'macro'
-                              ? 'bg-[#caa165] text-black font-semibold'
-                              : 'text-[#8e98aa] hover:text-white'
+                              ? 'bg-[#caa165] text-[#0b0a09] font-semibold'
+                              : 'text-[#b2a898] hover:text-[#fbf7ef]'
                           }`}
                           title={t.smartSection.perspectiveTitles.macro}
                         >
@@ -143,7 +143,7 @@ export const SmartWatchesSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => open3DViewer(rawWatch)}
-                      className="flex items-center gap-1.5 px-2.5 py-1 bg-[#0b0d14]/90 hover:bg-[#151924] text-[#caa165] hover:text-white border border-[#292f42] rounded-md text-[11px] font-medium transition-all cursor-pointer shadow-lg"
+                      className="flex items-center gap-1.5 px-2.5 py-1 bg-[#141210]/90 hover:bg-[#221d18] text-[#caa165] hover:text-[#fbf7ef] border border-[#342c24] rounded-md text-[11px] font-medium transition-all cursor-pointer shadow-lg"
                       title={t.catalog.view3DTitle}
                     >
                       <Maximize2 className="w-3 h-3" />
@@ -152,7 +152,7 @@ export const SmartWatchesSection: React.FC = () => {
                   </div>
 
                   {/* Micro Smart Highlights */}
-                  <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[10px] text-[#e0e5f0] bg-[#0b0d14]/90 p-1.5 rounded-lg border border-[#212635] z-10">
+                  <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[10px] text-[#ebe3d6] bg-[#141210]/92 p-1.5 rounded-lg border border-[#2e2720] z-10">
                     <div className="flex items-center gap-1">
                       <Activity className="w-3 h-3 text-[#caa165]" />
                       <span>{t.smartSection.ecgClinical}</span>
@@ -174,7 +174,7 @@ export const SmartWatchesSection: React.FC = () => {
                 {/* Information Body */}
                 <div className="p-5 space-y-4">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#8c94a5] mb-1">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[#9b9182] mb-1">
                       <span>{watch.collection}</span>
                       <span aria-hidden="true">·</span>
                       <span className="text-[#caa165]">{watch.reference}</span>
@@ -182,45 +182,45 @@ export const SmartWatchesSection: React.FC = () => {
 
                     <h3
                       onClick={() => setSelectedWatch(rawWatch)}
-                      className="font-serif text-xl text-white font-medium group-hover:text-[#caa165] transition-colors cursor-pointer"
+                      className="font-serif text-xl text-[#fbf7ef] font-medium group-hover:text-[#caa165] transition-colors cursor-pointer"
                     >
                       {watch.name}
                     </h3>
 
-                    <p className="text-xs text-[#8c95a6] mt-1 font-light leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#b5ab9c] mt-1 font-normal leading-relaxed line-clamp-2">
                       {watch.description}
                     </p>
                   </div>
 
                   {watch.smartFeatures && (
-                    <div className="space-y-2.5 p-3.5 bg-[#0e111a] rounded-xl border border-[#1e2332] text-xs">
+                    <div className="space-y-2.5 p-3.5 bg-[#1a1613] rounded-xl border border-[#2e2720] text-xs">
                       <div className="text-[10px] uppercase tracking-wider text-[#caa165] font-mono font-semibold">
                         {t.smartSection.techHeader}
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] text-[#9ba5b6]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] text-[#c7bdb0]">
                         <div>
-                          <span className="text-[#687082] block text-[10px]">
+                          <span className="text-[#8e8476] block text-[10px]">
                             {t.smartSection.osLabel}
                           </span>
-                          <span className="text-white font-mono">{watch.smartFeatures.os}</span>
+                          <span className="text-[#fbf7ef] font-mono">{watch.smartFeatures.os}</span>
                         </div>
                         <div>
-                          <span className="text-[#687082] block text-[10px]">
+                          <span className="text-[#8e8476] block text-[10px]">
                             {t.smartSection.connectivityLabel}
                           </span>
-                          <span className="text-white">{watch.smartFeatures.connectivity}</span>
+                          <span className="text-[#fbf7ef]">{watch.smartFeatures.connectivity}</span>
                         </div>
                       </div>
                     </div>
                   )}
 
                   {/* Bottom Price & Actions */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#1d2230]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#26201a]">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#71798a] block">
+                      <span className="text-[10px] uppercase tracking-wider text-[#8e8476] block">
                         {t.smartSection.ddpFullLabel}
                       </span>
-                      <span className="font-mono text-2xl font-bold text-white tabular-nums">
+                      <span className="font-mono text-2xl font-bold text-[#fbf7ef] tabular-nums">
                         {formatPrice(watch.priceUSD)}
                       </span>
                     </div>
@@ -229,7 +229,7 @@ export const SmartWatchesSection: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setSelectedWatch(rawWatch)}
-                        className="px-4 py-2.5 bg-[#141824] hover:bg-[#1d2334] text-[#d0d7e6] text-xs font-medium rounded-lg border border-[#293144] transition-colors cursor-pointer"
+                        className="px-4 py-2.5 bg-[#1c1814] hover:bg-[#27211b] text-[#e5ddd0] text-xs font-medium rounded-lg border border-[#342c24] transition-colors cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5 inline mr-1 text-[#caa165]" />
                         {t.smartSection.detailsBtn}
@@ -238,7 +238,7 @@ export const SmartWatchesSection: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleAdd(rawWatch)}
-                        className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#b48332] via-[#caa165] to-[#d8ab5b] hover:from-[#c2903b] hover:to-[#e2b564] text-black font-semibold text-xs rounded-lg shadow-lg transition-transform active:scale-95 cursor-pointer"
+                        className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#b48332] via-[#caa165] to-[#d8ab5b] hover:from-[#c2903b] hover:to-[#e2b564] text-[#0b0a09] font-semibold text-xs rounded-lg shadow-lg transition-transform active:scale-95 cursor-pointer"
                       >
                         {justAddedId === watch.id ? (
                           <>
@@ -247,7 +247,7 @@ export const SmartWatchesSection: React.FC = () => {
                           </>
                         ) : (
                           <>
-                            <ShoppingBag className="w-4 h-4 text-black" />
+                            <ShoppingBag className="w-4 h-4 text-[#0b0a09]" />
                             <span>{t.smartSection.addToBag}</span>
                           </>
                         )}

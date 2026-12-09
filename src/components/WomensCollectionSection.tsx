@@ -33,7 +33,7 @@ export const WomensCollectionSection: React.FC = () => {
   return (
     <section
       id="femenina"
-      className="py-14 sm:py-18 bg-gradient-to-b from-[#0b0a10] via-[#0e0c16] to-[#08090c] border-b border-[#251f30]"
+      className="py-14 sm:py-18 bg-gradient-to-b from-[#110e0c] via-[#15110f] to-[#0b0a09] border-b border-[#2b231d]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -43,12 +43,12 @@ export const WomensCollectionSection: React.FC = () => {
               <Gem className="w-3.5 h-3.5" />
               <span>{t.womenSection.eyebrow}</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#fbf7ef] font-medium tracking-tight">
               {t.womenSection.title}
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#b2a8be] max-w-md font-light leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#c7bdb0] max-w-md font-normal leading-relaxed">
             {t.womenSection.subtitle}
           </p>
         </div>
@@ -64,10 +64,10 @@ export const WomensCollectionSection: React.FC = () => {
             return (
               <article
                 key={watch.id}
-                className="bg-[#0e0f17] border border-[#2b2236] hover:border-[#e8c599]/60 rounded-2xl overflow-hidden transition-all duration-300 shadow-2xl flex flex-col justify-between group"
+                className="bg-[#151210] border border-[#302720] hover:border-[#e8c599]/60 rounded-2xl overflow-hidden transition-all duration-300 shadow-2xl flex flex-col justify-between group"
               >
                 {/* Image Showcase Frame */}
-                <div className="relative aspect-[16/10] bg-[#07070d] overflow-hidden">
+                <div className="relative aspect-[16/10] bg-[#0a0908] overflow-hidden">
                   <WatchImage
                     src={displayImg}
                     alt={`${watch.name} - ${t.womenSection.perspectiveTitles[currentImgIndex] || ''}`}
@@ -75,10 +75,10 @@ export const WomensCollectionSection: React.FC = () => {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-104"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e0f17] via-transparent to-transparent opacity-75 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#151210] via-transparent to-transparent opacity-75 pointer-events-none" />
 
                   <div className="absolute top-3.5 left-3.5 z-10">
-                    <span className="px-3 py-1 bg-[#0e0f17]/90 border border-[#e8c599]/50 rounded-md text-xs font-mono font-bold text-[#e8c599] uppercase tracking-wider">
+                    <span className="px-3 py-1 bg-[#151210]/90 border border-[#e8c599]/50 rounded-md text-xs font-mono font-bold text-[#e8c599] uppercase tracking-wider">
                       {watch.badge || t.womenSection.defaultBadge}
                     </span>
                   </div>
@@ -87,7 +87,7 @@ export const WomensCollectionSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => open3DViewer(rawWatch)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0e0f17]/90 hover:bg-[#1f192b] text-[#e8c599] hover:text-white border border-[#e8c599]/60 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer shadow-lg"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[#151210]/90 hover:bg-[#241e19] text-[#e8c599] hover:text-[#fbf7ef] border border-[#e8c599]/55 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer shadow-lg"
                       title={t.catalog.view3DTitle}
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
@@ -97,7 +97,7 @@ export const WomensCollectionSection: React.FC = () => {
 
                   {/* Same-watch perspective switcher with thumbnails */}
                   {gallery.length > 1 && (
-                    <div className="absolute bottom-3 left-3.5 z-10 flex items-center gap-1.5 bg-[#0e0f17]/90 p-1 rounded-lg border border-[#33263e]">
+                    <div className="absolute bottom-3 left-3.5 z-10 flex items-center gap-1.5 bg-[#151210]/90 p-1 rounded-lg border border-[#362c24]">
                       {gallery.map((img, idx) => {
                         const label = t.womenSection.perspectiveLabels[idx] || `V${idx + 1}`;
                         const title = t.womenSection.perspectiveTitles[idx] || label;
@@ -109,7 +109,7 @@ export const WomensCollectionSection: React.FC = () => {
                             className={`flex items-center gap-1.5 pr-2 pl-1 py-0.5 rounded border transition-all cursor-pointer ${
                               currentImgIndex === idx
                                 ? 'border-[#e8c599] bg-[#e8c599]/15 text-[#e8c599]'
-                                : 'border-transparent text-[#9f96aa] hover:text-white'
+                                : 'border-transparent text-[#b2a898] hover:text-[#fbf7ef]'
                             }`}
                             title={title}
                           >
@@ -121,7 +121,7 @@ export const WomensCollectionSection: React.FC = () => {
                                 className="w-full h-full object-cover"
                               />
                             </div>
-                            <span className="text-[10px] font-serif whitespace-nowrap">{label}</span>
+                            <span className="text-[10px] font-sans font-medium whitespace-nowrap">{label}</span>
                           </button>
                         );
                       })}
@@ -132,8 +132,8 @@ export const WomensCollectionSection: React.FC = () => {
                 {/* Information Card Body */}
                 <div className="p-5 sm:p-6 space-y-4">
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-[#9f96aa] mb-1">
-                      <span className="text-[#e8c599] font-serif uppercase tracking-wider">
+                    <div className="flex items-center justify-between text-xs font-mono text-[#a3998b] mb-1">
+                      <span className="text-[#e8c599] font-sans uppercase tracking-wider font-medium">
                         {watch.collection}
                       </span>
                       <span>{watch.reference}</span>
@@ -141,28 +141,28 @@ export const WomensCollectionSection: React.FC = () => {
 
                     <h3
                       onClick={() => setSelectedWatch(rawWatch)}
-                      className="font-serif text-xl sm:text-2xl text-white font-medium group-hover:text-[#e8c599] transition-colors cursor-pointer"
+                      className="font-serif text-xl sm:text-2xl text-[#fbf7ef] font-medium group-hover:text-[#e8c599] transition-colors cursor-pointer"
                     >
                       {watch.name}
                     </h3>
 
-                    <p className="text-xs text-[#9c94a8] mt-1.5 font-light leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#b5ab9c] mt-1.5 font-normal leading-relaxed line-clamp-2">
                       {watch.description}
                     </p>
                   </div>
 
                   {/* Jewelry & Calibre Specs */}
-                  <div className="grid grid-cols-2 gap-3 p-3.5 bg-[#12101c] border border-[#271f33] rounded-xl text-xs">
+                  <div className="grid grid-cols-2 gap-3 p-3.5 bg-[#1b1713] border border-[#2f271f] rounded-xl text-xs">
                     <div>
-                      <span className="text-[10px] text-[#7c7388] block">
+                      <span className="text-[10px] text-[#918677] block">
                         {t.womenSection.diamondsAndCase}
                       </span>
-                      <span className="text-white font-medium line-clamp-1">
+                      <span className="text-[#fbf7ef] font-medium line-clamp-1">
                         {watch.case.material}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-[#7c7388] block">
+                      <span className="text-[10px] text-[#918677] block">
                         {t.womenSection.complicationLabel}
                       </span>
                       <span className="text-[#e8c599] font-medium line-clamp-1">
@@ -173,12 +173,12 @@ export const WomensCollectionSection: React.FC = () => {
                   </div>
 
                   {/* Bottom Price & Actions */}
-                  <div className="pt-3 border-t border-[#251f30] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="pt-3 border-t border-[#2b231d] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#7f768c] block">
+                      <span className="text-[10px] uppercase tracking-wider text-[#918677] block">
                         {t.womenSection.ddpFullLabel}
                       </span>
-                      <span className="font-mono text-2xl font-bold text-white tabular-nums">
+                      <span className="font-mono text-2xl font-bold text-[#fbf7ef] tabular-nums">
                         {formatPrice(watch.priceUSD)}
                       </span>
                     </div>
@@ -187,7 +187,7 @@ export const WomensCollectionSection: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setSelectedWatch(rawWatch)}
-                        className="px-4 py-2.5 bg-[#171422] hover:bg-[#221c33] text-[#dfd7eb] text-xs font-medium rounded-lg border border-[#332a46] transition-colors cursor-pointer"
+                        className="px-4 py-2.5 bg-[#1e1a16] hover:bg-[#2a241e] text-[#e5ddd0] text-xs font-medium rounded-lg border border-[#382f26] transition-colors cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5 inline mr-1 text-[#e8c599]" />
                         {t.womenSection.detailsBtn}
@@ -196,7 +196,7 @@ export const WomensCollectionSection: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleAdd(rawWatch)}
-                        className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#caa165] via-[#e8c599] to-[#caa165] hover:from-[#d7ad71] hover:to-[#f0d1aa] text-black font-semibold text-xs rounded-lg shadow-lg transition-transform active:scale-95 cursor-pointer"
+                        className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#caa165] via-[#e8c599] to-[#caa165] hover:from-[#d7ad71] hover:to-[#f0d1aa] text-[#0b0a09] font-semibold text-xs rounded-lg shadow-lg transition-transform active:scale-95 cursor-pointer"
                       >
                         {justAddedId === watch.id ? (
                           <>
@@ -205,7 +205,7 @@ export const WomensCollectionSection: React.FC = () => {
                           </>
                         ) : (
                           <>
-                            <ShoppingBag className="w-4 h-4 text-black" />
+                            <ShoppingBag className="w-4 h-4 text-[#0b0a09]" />
                             <span>{t.womenSection.addToBag}</span>
                           </>
                         )}

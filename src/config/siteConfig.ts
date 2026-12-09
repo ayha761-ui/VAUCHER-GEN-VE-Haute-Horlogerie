@@ -1,7 +1,7 @@
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xrpqwywe';
 
-export const APP_VERSION = 'Versió 01';
-export const LAST_UPDATED_DATE = '30/11/2026';
+export const APP_VERSION = 'Versió 04';
+export const LAST_UPDATED_DATE = '02/12/2026';
 
 export async function submitToFormspree(payload: Record<string, unknown>): Promise<boolean> {
   const response = await fetch(FORMSPREE_ENDPOINT, {

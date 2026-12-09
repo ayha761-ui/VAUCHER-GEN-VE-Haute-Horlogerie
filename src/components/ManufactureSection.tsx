@@ -12,7 +12,7 @@ export const ManufactureSection: React.FC = () => {
   return (
     <section
       id="manufactura"
-      className="py-14 sm:py-18 bg-gradient-to-b from-[#08090c] to-[#0b0d14] border-b border-[#191d29]"
+      className="py-14 sm:py-18 bg-gradient-to-b from-[#0b0a09] to-[#12100d] border-b border-[#241f19]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Manufacture Heritage Row */}
@@ -21,28 +21,28 @@ export const ManufactureSection: React.FC = () => {
             <span className="text-xs font-mono tracking-[0.25em] text-[#caa165] uppercase block">
               {t.manufacture.eyebrow}
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#fbf7ef] font-medium leading-tight">
               {t.manufacture.title}
             </h2>
-            <p className="text-sm text-[#a6b0c3] leading-relaxed font-light">
+            <p className="text-sm text-[#cec5b7] leading-relaxed font-normal">
               {t.manufacture.paragraphBefore}
-              <strong className="text-white font-medium">Vaucher &amp; Genève</strong>
+              <strong className="text-[#fbf7ef] font-semibold">Vaucher &amp; Genève</strong>
               {t.manufacture.paragraphMiddle}
-              <span className="text-[#caa165]">{t.manufacture.paragraphAfter}</span>.
+              <span className="text-[#e4be7a] font-medium">{t.manufacture.paragraphAfter}</span>.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setIsLogoModalOpen(true)}
-                className="px-5 py-2.5 bg-[#121622] hover:bg-[#1a2030] border border-[#293246] text-[#caa165] hover:text-white rounded-lg text-xs font-medium transition-colors cursor-pointer"
+                className="px-5 py-2.5 bg-[#181512] hover:bg-[#241f1a] border border-[#342c24] text-[#e5c384] hover:text-[#fbf7ef] rounded-lg text-xs font-medium transition-colors cursor-pointer"
               >
-                <Award className="w-3.5 h-3.5 inline mr-1.5" />
+                <Award className="w-3.5 h-3.5 inline mr-1.5 text-[#caa165]" />
                 {t.manufacture.exploreSealBtn}
               </button>
               <button
                 type="button"
                 onClick={() => setIsSupportOpen(true)}
-                className="px-5 py-2.5 bg-gradient-to-r from-[#b48332] via-[#caa165] to-[#d8ab5b] hover:from-[#c2903b] hover:to-[#e2b564] text-black font-semibold rounded-lg text-xs transition-transform active:scale-95 cursor-pointer"
+                className="px-5 py-2.5 bg-gradient-to-r from-[#b48332] via-[#caa165] to-[#d8ab5b] hover:from-[#c2903b] hover:to-[#e2b564] text-[#0b0a09] font-semibold rounded-lg text-xs transition-transform active:scale-95 cursor-pointer"
               >
                 <Headphones className="w-3.5 h-3.5 inline mr-1.5" />
                 {t.manufacture.consultMasterBtn}
@@ -56,11 +56,11 @@ export const ManufactureSection: React.FC = () => {
               return (
                 <div
                   key={card.title}
-                  className="p-5 rounded-xl bg-[#0d1018] border border-[#202636] space-y-2"
+                  className="p-5 rounded-xl bg-[#141210] border border-[#2a241e] space-y-2"
                 >
                   <Icon className="w-5 h-5 text-[#caa165]" />
-                  <h3 className="font-serif text-lg text-white">{card.title}</h3>
-                  <p className="text-xs text-[#8f98a8] leading-relaxed">{card.desc}</p>
+                  <h3 className="font-serif text-lg text-[#fbf7ef] font-medium">{card.title}</h3>
+                  <p className="text-xs text-[#b0a697] leading-relaxed">{card.desc}</p>
                 </div>
               );
             })}

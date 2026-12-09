@@ -124,7 +124,7 @@ export const WATCHES_CATALOG: Watch[] = [
       finishing: 'Petals florals cisellats a mà en or blanc 18k engastats amb micro-diamants',
     },
     case: {
-      material: 'Or Blanc de 18 quirats amb 36 safirs bague blau royal de Birmània (3.40 ct)',
+      material: 'Or Blanc de 18 quirats amb 36 safirs baguette blau royal de Birmània (3.40 ct)',
       diameterMm: 38.0,
       thicknessMm: 10.4,
       bezel: 'Bisell invisible amb safirs baguette calibrats i nanses engastades amb pavé',

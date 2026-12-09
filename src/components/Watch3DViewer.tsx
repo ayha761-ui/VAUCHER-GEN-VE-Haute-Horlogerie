@@ -38,12 +38,18 @@ const _targetLook = new THREE.Vector3();
 
 function detectMaterialTheme(watch: Watch) {
   const mat = watch.case.material.toLowerCase();
+  const bezel = watch.case.bezel.toLowerCase();
+  const dialColor = watch.dial.color.toLowerCase();
   const isRoseGold = mat.includes('rosa') || mat.includes('rose');
-  const isPlatinum = mat.includes('platí') || mat.includes('platine');
+  const isPlatinum = mat.includes('platí') || mat.includes('platin');
   const isWhiteGold = mat.includes('blanc') || mat.includes('white');
   const isTitanium = mat.includes('titani') || mat.includes('titan');
-  const isSapphireBezel = watch.case.bezel.toLowerCase().includes('safirs');
-  const isDiamondBezel = watch.case.material.toLowerCase().includes('diamant') || watch.case.bezel.toLowerCase().includes('diamant');
+  const isSapphireBezel =
+    bezel.includes('safirs') ||
+    bezel.includes('zafir') ||
+    bezel.includes('sapphir') ||
+    bezel.includes('saphir');
+  const isDiamondBezel = mat.includes('diamant') || bezel.includes('diamant') || mat.includes('diamond') || bezel.includes('diamond');
 
   let metalHex = 0xd9a76a; // 18k Rose Gold default
   let roughness = 0.14;
@@ -72,7 +78,10 @@ function detectMaterialTheme(watch: Watch) {
     dialBg = '#ece6de'; // Australian mother-of-pearl tone
     dialSecondary = '#d9cfc2';
     strapHex = 0xe8e2d8; // White silk satin
-  } else if (isRoseGold && watch.dial.color.toLowerCase().includes('blau')) {
+  } else if (
+    isRoseGold &&
+    (dialColor.includes('blau') || dialColor.includes('azul') || dialColor.includes('blue') || dialColor.includes('bleu'))
+  ) {
     dialBg = '#0c1c3d';
     dialSecondary = '#132c5e';
     strapHex = 0x1a1c26;
@@ -320,8 +329,8 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
     const height = container.clientHeight || 640;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x07090e);
-    scene.fog = new THREE.FogExp2(0x07090e, 0.045);
+    scene.background = new THREE.Color(0x0b0a09);
+    scene.fog = new THREE.FogExp2(0x0b0a09, 0.045);
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
     camera.position.set(...CAMERA_PRESETS.angle.pos);
@@ -769,7 +778,7 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#05070b] flex flex-col overflow-hidden select-none"
+      className="fixed inset-0 z-50 bg-[#0b0a09] flex flex-col overflow-hidden select-none"
       onClick={handleClose}
     >
       {/* Top Minimal Floating Title Bar (Zero Viewport Occlusion) */}
@@ -777,11 +786,11 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
         className="absolute top-4 inset-x-4 sm:inset-x-6 z-20 flex items-center justify-between pointer-events-none"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="pointer-events-auto px-4 py-2.5 rounded-xl bg-[#0d1018]/92 border border-[#242b3d] shadow-xl">
+        <div className="pointer-events-auto px-4 py-2.5 rounded-xl bg-[#141210]/94 border border-[#2f2821] shadow-xl">
           <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#caa165] block">
             {t.viewer3D.atelierPrefix} · {currentWatch.reference}
           </span>
-          <h2 className="font-serif text-base sm:text-lg text-white font-medium">
+          <h2 className="font-serif text-base sm:text-lg text-[#fbf7ef] font-medium">
             {currentWatch.name}
           </h2>
         </div>
@@ -789,7 +798,7 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
         <button
           type="button"
           onClick={handleClose}
-          className="pointer-events-auto p-2.5 rounded-full bg-[#0d1018]/92 hover:bg-[#1a2030] text-[#c5cedf] hover:text-white border border-[#293246] transition-colors cursor-pointer shadow-xl"
+          className="pointer-events-auto p-2.5 rounded-full bg-[#141210]/94 hover:bg-[#221d18] text-[#d6cdc0] hover:text-[#fbf7ef] border border-[#342c24] transition-colors cursor-pointer shadow-xl"
           title={t.viewer3D.closeTitle}
         >
           <X className="w-5 h-5" />
@@ -811,7 +820,7 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
         <button
           type="button"
           onClick={() => setIsHudCollapsed(!isHudCollapsed)}
-          className="mb-1.5 px-3.5 py-1 rounded-t-lg bg-[#0d1018]/95 border border-b-0 border-[#283044] text-[11px] font-mono text-[#caa165] hover:text-white flex items-center gap-1.5 cursor-pointer"
+          className="mb-1.5 px-3.5 py-1 rounded-t-lg bg-[#141210]/95 border border-b-0 border-[#2f2821] text-[11px] font-mono text-[#caa165] hover:text-[#fbf7ef] flex items-center gap-1.5 cursor-pointer"
         >
           {isHudCollapsed ? (
             <>
@@ -827,7 +836,7 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
         </button>
 
         {!isHudCollapsed && (
-          <div className="w-full bg-[#0d1018]/95 border border-[#262e42] rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-3">
+          <div className="w-full bg-[#141210]/95 border border-[#2f2821] rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-3">
             {/* Exploded View Slider */}
             <div className="flex items-center gap-3 w-full md:w-auto">
               <div className="flex items-center gap-1.5 text-xs font-mono text-[#caa165] shrink-0">
@@ -847,16 +856,16 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
             </div>
 
             {/* Camera Angle Presets */}
-            <div className="flex items-center gap-1 p-1 bg-[#080a0f] rounded-xl border border-[#1f2536] overflow-x-auto max-w-full">
+            <div className="flex items-center gap-1 p-1 bg-[#0e0c0a] rounded-xl border border-[#27211b] overflow-x-auto max-w-full">
               {(Object.keys(CAMERA_PRESETS) as CameraPreset[]).map((presetKey) => (
                 <button
                   key={presetKey}
                   type="button"
                   onClick={() => handleSelectPreset(presetKey)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-serif whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-sans font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     activePreset === presetKey
-                      ? 'bg-[#caa165] text-black font-semibold'
-                      : 'text-[#9aa4b6] hover:text-white'
+                      ? 'bg-[#caa165] text-[#0b0a09] font-semibold'
+                      : 'text-[#b2a898] hover:text-[#fbf7ef]'
                   }`}
                 >
                   {t.viewer3D.presets[presetKey]}
@@ -864,15 +873,15 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
               ))}
             </div>
 
-            {/* Rotation Toggle + Price & Valise CTA */}
+            {/* Rotation Toggle + Price & Bag CTA */}
             <div className="flex items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
               <button
                 type="button"
                 onClick={() => setAutoRotate(!autoRotate)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer flex items-center gap-1.5 ${
                   autoRotate
-                    ? 'bg-[#171c2b] border-[#caa165]/50 text-[#caa165]'
-                    : 'bg-[#0f131d] border-[#252c3d] text-[#8d96a8]'
+                    ? 'bg-[#211c17] border-[#caa165]/55 text-[#caa165]'
+                    : 'bg-[#181512] border-[#322b23] text-[#a3998b]'
                 }`}
                 title={t.viewer3D.rotateTitle}
               >
@@ -881,7 +890,7 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
               </button>
 
               <div className="text-right hidden sm:block">
-                <span className="font-mono text-sm font-bold text-white tabular-nums block">
+                <span className="font-mono text-sm font-bold text-[#fbf7ef] tabular-nums block">
                   {formatPrice(currentWatch.priceUSD)}
                 </span>
               </div>
@@ -889,7 +898,7 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
               <button
                 type="button"
                 onClick={handleAdd}
-                className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[#b48332] via-[#caa165] to-[#d8ab5b] text-black font-semibold text-xs rounded-lg shadow-lg transition-transform active:scale-95 cursor-pointer whitespace-nowrap"
+                className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[#b48332] via-[#caa165] to-[#d8ab5b] text-[#0b0a09] font-semibold text-xs rounded-lg shadow-lg transition-transform active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 {justAdded ? (
                   <>
@@ -909,7 +918,7 @@ export const Watch3DViewer: React.FC<Watch3DViewerProps> = ({ onClose, initialWa
       </div>
 
       {/* Subtle corner badge hint */}
-      <div className="hidden lg:flex items-center gap-1.5 absolute bottom-4 right-5 text-[10px] font-mono text-[#7c869a] pointer-events-none">
+      <div className="hidden lg:flex items-center gap-1.5 absolute bottom-4 right-5 text-[10px] font-mono text-[#918677] pointer-events-none">
         <Sparkles className="w-3 h-3 text-[#caa165]" />
         <span>{t.viewer3D.hint}</span>
       </div>

@@ -127,15 +127,15 @@ export const CrestSVG: React.FC<CrestSVGProps> = ({
         </linearGradient>
 
         <radialGradient id={dialGrad} cx="46%" cy="38%" r="60%">
-          <stop offset="0%" stopColor="#161c2e" />
-          <stop offset="55%" stopColor="#0c101b" />
-          <stop offset="100%" stopColor="#06080e" />
+          <stop offset="0%" stopColor="#241e18" />
+          <stop offset="55%" stopColor="#120f0c" />
+          <stop offset="100%" stopColor="#070605" />
         </radialGradient>
 
         <linearGradient id={steelGrad} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#93c5fd" />
-          <stop offset="50%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#1e3a8a" />
+          <stop offset="0%" stopColor="#faf4e8" />
+          <stop offset="50%" stopColor="#d8cbb5" />
+          <stop offset="100%" stopColor="#94846c" />
         </linearGradient>
 
         <radialGradient id={rubyGrad} cx="35%" cy="35%" r="65%">
@@ -239,7 +239,7 @@ export const CrestSVG: React.FC<CrestSVGProps> = ({
 
       {/* Open Tourbillon Aperture at 6 o'clock (cx=60, cy=79) */}
       <g>
-        <circle cx="60" cy="79" r="13.5" fill="#070910" stroke={`url(#${goldGrad})`} strokeWidth="1.2" />
+        <circle cx="60" cy="79" r="13.5" fill="#070605" stroke={`url(#${goldGrad})`} strokeWidth="1.2" />
         <circle cx="60" cy="79" r="11.2" stroke={`url(#${goldDark})`} strokeWidth="0.6" />
 
         {/* Oscillating Balance Wheel */}
@@ -333,12 +333,12 @@ export const Logo: React.FC<LogoProps> = ({ size = 'md', showText = true, clicka
       {showText && (
         <div className="flex flex-col leading-none">
           <span
-            className="font-serif tracking-[0.22em] text-white group-hover:text-[#e8c587] transition-colors whitespace-nowrap font-semibold text-base sm:text-[17px]"
+            className="tracking-[0.22em] text-[#fbf7ef] group-hover:text-[#e5c384] transition-colors whitespace-nowrap font-semibold text-base sm:text-[17px]"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             VAUCHER &amp; GENÈVE
           </span>
-          <span className="text-[9px] font-mono tracking-[0.34em] text-[#b8975d] uppercase mt-1 hidden sm:block">
+          <span className="text-[9.5px] font-mono tracking-[0.32em] text-[#b99558] uppercase mt-1 hidden sm:block">
             {t.logo.subtitle}
           </span>
         </div>

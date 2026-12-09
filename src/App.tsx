@@ -26,11 +26,11 @@ const FloatingConciergeLauncher: React.FC = () => {
     <button
       type="button"
       onClick={() => setIsSupportOpen(true)}
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-[#121622] to-[#1a2030] hover:from-[#1a2030] hover:to-[#232b40] border border-[#caa165]/50 text-[#caa165] hover:text-white rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.85)] text-xs font-medium transition-all cursor-pointer"
+      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 bg-[#171411] hover:bg-[#221d18] border border-[#caa165]/55 text-[#e5c384] hover:text-[#fbf7ef] rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.85)] text-xs font-medium transition-all cursor-pointer"
       title={t.floatingConcierge.title}
     >
       <Headphones className="w-4 h-4 text-[#caa165]" />
-      <span className="hidden sm:inline font-serif tracking-wide">{t.floatingConcierge.label}</span>
+      <span className="hidden sm:inline font-sans font-medium tracking-wide">{t.floatingConcierge.label}</span>
     </button>
   );
 };
@@ -78,10 +78,10 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#08090c] text-[#f3f4f6] max-w-full overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#0b0a09] text-[#f6f2ea] max-w-full overflow-x-clip">
       <Navbar currentRoute={currentRoute} onNavigate={navigateTo} />
 
-      <main className="flex-1">
+      <main className="flex-1 pt-18">
         {currentRoute === 'tracking' ? (
           <TrackingPage onNavigateHome={() => navigateTo('home')} />
         ) : (

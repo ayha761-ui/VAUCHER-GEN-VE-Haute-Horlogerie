@@ -365,7 +365,7 @@ const WATCH_TRANSLATIONS: Record<Exclude<LanguageCode, 'ca'>, Record<string, Wat
     'vg-connecte-or-rose': {
       badge: 'Solid Gold & AI',
       complication: '18k Rose Gold · Encrypted Private Alerts · Clinical Cardiac Monitoring',
-      certification: 'CE Medical Certification & Poinçon de Qualité Horlogère',
+      certification: 'CE Medical Certification & Hallmark of Horological Quality',
       editionLimit: 'Bespoke executive series with personalized crown engraving',
       description:
         'An executive hybrid timepiece crafted for collectors who refuse compromise between solid 18k gold horology and global connectivity. Its physical gold hands glide aside smoothly to reveal end-to-end encrypted private banking alerts.',
@@ -455,7 +455,7 @@ const WATCH_TRANSLATIONS: Record<Exclude<LanguageCode, 'ca'>, Record<string, Wat
       complication: 'Deep Saturation Diving · Automatic Helium Escape Valve',
       certification: 'ISO 6425 Diver Standard & COSC Chronometer Certificate',
       description:
-        'Forged to conquer the oceanic abyss without sacrificing Swiss haute horlogerie elegance. Grade 5 titanium delivers Featherlight ergonomics alongside total immunity to saltwater corrosion.',
+        'Forged to conquer the oceanic abyss without sacrificing Swiss haute horlogerie elegance. Grade 5 titanium delivers featherlight ergonomics alongside total immunity to saltwater corrosion.',
       movement: {
         type: 'Bidirectional Automatic',
         frequencyHz: '28,800 vph (4 Hz)',

@@ -83,7 +83,7 @@ export const WatchImage: React.FC<WatchImageProps> = ({
   if (hasFailedAll) {
     return (
       <div
-        className={`relative flex flex-col items-center justify-center bg-gradient-to-br from-[#0a0c12] to-[#141824] border border-[#232938] p-5 text-center select-none ${className}`}
+        className={`relative flex flex-col items-center justify-center bg-gradient-to-br from-[#12100d] to-[#1c1814] border border-[#2f2821] p-5 text-center select-none ${className}`}
       >
         <svg
           className="w-20 h-20 mb-2 text-[#caa165] opacity-85 shrink-0"
@@ -129,10 +129,10 @@ export const WatchImage: React.FC<WatchImageProps> = ({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#090b10] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#0a0908] ${className}`}>
       {!isLoaded && (
-        <div className="absolute inset-0 bg-[#0d0f17] flex items-center justify-center z-0">
-          <div className="w-7 h-7 rounded-full border border-[#2b3142] border-t-[#caa165] animate-spin opacity-60" />
+        <div className="absolute inset-0 bg-[#12100d] flex items-center justify-center z-0">
+          <div className="w-7 h-7 rounded-full border border-[#342c24] border-t-[#caa165] animate-spin opacity-60" />
         </div>
       )}
 
